@@ -4,6 +4,7 @@ import { DocSection } from "../components/DocSection.js";
 import { PageHeader } from "../components/PageHeader.js";
 import { Preview, type CodeTab } from "../components/Preview.js";
 import { SpecTable } from "../components/SpecTable.js";
+import { FIGMA_PLUGIN_URL } from "../links.js";
 import { GLOBAL_TOKEN_TABS, PROJECT_THEME_TABS } from "./setup-examples.js";
 
 export const SETUP_TABS: CodeTab[] = [
@@ -170,6 +171,14 @@ export function SetupPage() {
             ["파일로 백업·복원", "고급 도구 → JSON 내보내기/가져오기", ".podo-export.json"],
           ]}
         />
+        <p>
+          플러그인은{" "}
+          <a href={FIGMA_PLUGIN_URL} target="_blank" rel="noreferrer">
+            Figma Community
+          </a>
+          에서 설치하고, 자세한 사용법은 <DocsLink to="/figma-plugin">Figma 플러그인 안내</DocsLink>
+          를 확인하세요.
+        </p>
       </DocSection>
 
       <DocSection

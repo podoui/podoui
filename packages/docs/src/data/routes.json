@@ -11,6 +11,12 @@
     "group": "Guide"
   },
   {
+    "slug": "figma-plugin",
+    "title": "Figma 플러그인 | Podo UI",
+    "description": "PODO Design System Figma 플러그인 설치와 사용법. 변수·스타일·컴포넌트를 JSON으로 내보내고 _podo 페이지로 복원하거나, 로컬 프로젝트의 .podo 스펙으로 바로 보내는 방법을 안내합니다.",
+    "group": "Guide"
+  },
+  {
     "slug": "mcp",
     "title": "AI 도구 연결 (MCP) | Podo UI",
     "description": "명령어 하나로 Podo 로컬 MCP 서버를 실행하고 Claude Code, Codex에 연결하세요. 디자인 토큰과 컴포넌트 스펙 조회, 프로젝트 설정과 문제 해결을 안내합니다.",

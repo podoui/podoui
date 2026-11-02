@@ -708,3 +708,10 @@
   - 판정(2026-11-18 총괄, 실측 근거): 668 사례는 측정 시점 문제 — 배치 계산 전 2프레임(아래 712~1063)을 잰 값이고 최종 위치는 위(313~664, map-admin dev 2.4.0·샘플 동일). 라이브러리 배치 버그 아님. 2프레임 깜빡임은 계획 §6 「안 함」.
 - [x] C4 릴리스 준비 2.4.1 — `packages/podo-ui/package.json` version·루트 `CHANGELOG.md` 수기(새 changeset 없음)·D-18 비고
   - 완료 기준: version·CHANGELOG·D-18·이 절 제목이 모두 2.4.1, `pnpm check`·`build`·`release:verify`·`changeset:dry-run` exit 0, 실브라우저(ego-browser) `/datepicker-fit` 확인.
+
+### I. Figma 플러그인 사이트 안내 (사용자 우선 요청, 2026-11-02)
+
+- [x] Figma Community 플러그인 설명서와 설치 링크
+  - 완료 기준: 사이트 Guide에 `/figma-plugin` 문서가 추가되어 내보내기·가져오기·프로젝트로 보내기 사용법, 요구 사항(편집 권한·폰트 경고), 제약과 CLI 안내 링크를 `figma-plugin/README.md`와 일치하게 제공한다.
+  - 완료 기준: Community 플러그인 URL이 docs 상수 한 곳에서 관리되고, 문서와 설치 안내(`/setup`)에서 링크되며 플레이그라운드 파일로 바로 써 볼 수 있음을 안내한다.
+  - 완료 기준: 경로 메타데이터·프리렌더·sitemap에 포함되고 라우팅/링크 테스트, docs 프로덕션 빌드, 브라우저 검증과 독립 리뷰를 통과한다.

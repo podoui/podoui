@@ -11,6 +11,7 @@ import { DisplayPage } from "./pages/DisplayPage.js";
 import { EditorPage } from "./pages/EditorPage.js";
 import { ElevationPage } from "./pages/ElevationPage.js";
 import { FieldPage } from "./pages/FieldPage.js";
+import { FigmaPluginPage } from "./pages/FigmaPluginPage.js";
 import { GridPage } from "./pages/GridPage.js";
 import { IconPage } from "./pages/IconPage.js";
 import { InputPage } from "./pages/InputPage.js";
@@ -41,6 +42,7 @@ export interface NavItem {
  */
 const pages: Record<string, ComponentType> = {
   setup: SetupPage,
+  "figma-plugin": FigmaPluginPage,
   mcp: McpPage,
   color: ColorPage,
   typography: TypographyPage,
