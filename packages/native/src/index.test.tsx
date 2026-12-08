@@ -2108,9 +2108,11 @@ describe("@podoui/native", () => {
     const weekEnd = periods.at(-1)?.endDate;
     expect(weekStart).toBeDefined();
     expect(weekEnd).toBeDefined();
-    expect(
-      (new Date(weekEnd!).getTime() - new Date(weekStart!).getTime()) / (24 * 60 * 60 * 1000)
-    ).toBe(6);
+    const dayNumber = (value: string) => {
+      const [year, month, day] = value.split("-").map(Number);
+      return Date.UTC(year!, month! - 1, day!) / (24 * 60 * 60 * 1000);
+    };
+    expect(dayNumber(weekEnd!) - dayNumber(weekStart!)).toBe(6);
 
     fireEvent.click(screen.getByTestId("native-time"));
     const nativeTime = within(screen.getByTestId("native-time-time"));

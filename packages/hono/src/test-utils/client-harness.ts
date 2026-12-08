@@ -99,8 +99,10 @@ export function fixClock(win: Win, now: number): void {
  */
 export function fakeTimers(win: Win): { advance: (ms: number) => Promise<void> } {
   const realSetTimeout = win.setTimeout.bind(win);
-  // useEffect는 requestAnimationFrame(진짜 시계)에서 돌아 한 프레임 넘게 기다려요.
-  const flush = () => new Promise((resolve) => realSetTimeout(resolve, 20));
+  // useEffect는 requestAnimationFrame(진짜 시계)에서 돌아요 — 고정 대기(ms) 대신 실제 다음
+  // 프레임이 끝날 때까지 기다려야 부하가 걸려 프레임이 늦어도 렌더·effect를 놓치지 않아요.
+  const flush = () =>
+    new Promise((resolve) => win.requestAnimationFrame(() => realSetTimeout(resolve, 0)));
   let now = 0;
   let nextId = 1;
   const queue = new Map<number, { at: number; run: () => void }>();
