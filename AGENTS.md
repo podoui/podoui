@@ -14,9 +14,9 @@ Build Podo v2 as a JSON-spec-first TypeScript design system:
 
 1. Implement the next unchecked scope in `todo.md`.
 2. Run local verification for that scope.
-3. Ask a separate Codex reviewer agent for strict review.
+3. Ask a separate Codex reviewer agent for strict review (an independent substitute only as documented in "Codex Review Invocation").
 4. Fix every blocking review finding.
-5. Only after the Codex review passes, update `todo.md` checkboxes for the completed scope.
+5. Only after the Codex review, or its documented independent substitute, passes, update `todo.md` checkboxes for the completed scope.
 6. Commit the passing scope.
 7. Push the branch.
 8. Continue to the next scope.
@@ -61,7 +61,7 @@ If a command cannot run because dependencies are not installed or the current ph
 
 ## Review Standard
 
-The Codex review must be strict and performed by a separate reviewer agent that did not implement the scope. The reviewer must not edit files. Ask the reviewer to focus on:
+The review (Codex, or its documented independent substitute) must be strict and performed by a separate reviewer agent that did not implement the scope. The reviewer must not edit files. Ask the reviewer to focus on:
 
 - incorrect architecture decisions
 - missed `todo.md` completion criteria
@@ -82,7 +82,7 @@ Use an independent Codex reviewer agent or sub-agent with repository read access
 Strictly review the current Podo v2 repository scope. Do not edit files. Inspect AGENTS.md, todo.md, the complete diff, and relevant tests. Focus on architecture, missed completion criteria, validation, package/export/config mistakes, reproducibility, unsafe writes, migration/update risks, and blocking test gaps. Return PASS only if the scope can be checked in todo.md; otherwise list every blocking finding with file paths and concrete fixes. Label non-blocking suggestions separately.
 ```
 
-The implementing agent must not self-approve. If no independent Codex reviewer is available, stop before checking `todo.md`, committing, or pushing and report the review blocker.
+The implementing agent must not self-approve. If no independent Codex reviewer is available, use another independent reviewer agent that did not implement the scope and record the substitution in the review note. If no independent reviewer is available at all, stop before checking `todo.md`, committing, or pushing and report the review blocker.
 
 ## Hono Renderer Parity
 
